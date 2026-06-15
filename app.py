@@ -122,6 +122,11 @@ def get_stats():
         'pending': pending
     }), 200
 
+@app.route("/info", methods=["GET"])
+def info():
+    """API info endpoint"""
+    return jsonify({"api": "Task Manager", "version": "1.0.0", "status": "running"}), 200
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
